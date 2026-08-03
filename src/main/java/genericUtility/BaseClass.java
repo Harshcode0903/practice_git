@@ -54,6 +54,8 @@ public class BaseClass {
 	@BeforeMethod
 	public void login() throws IOException, InterruptedException {
 		LoginPage lp = new LoginPage(driver);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		wait.until(ExpectedConditions.visibilityOf(lp.getInputTextField()));
 		lp.getInputTextField().sendKeys(futil.getDataFromPropertyFile("username"));
 		lp.getPasswordTextField().sendKeys(futil.getDataFromPropertyFile("password"));
 		lp.getButtonLogin().click();
