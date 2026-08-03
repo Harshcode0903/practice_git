@@ -3,6 +3,8 @@ package genericUtility;
 import java.io.IOException;
 import java.time.Duration;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -48,18 +50,39 @@ public class BaseClass {
 		}
 		wutil.maximize(driver);
 		wutil.implicitlyWait(driver);
+		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
 		driver.get(futil.getDataFromPropertyFile("url"));
+		
+		// Wait for page to be ready before proceeding to login
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		try {
+			wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//input[@id='username']")));
+		} catch (Exception e) {
+			System.out.println("Login page element not found. Current URL: " + driver.getCurrentUrl());
+		}
 	}
 
 	@BeforeMethod
 	public void login() throws IOException, InterruptedException {
 		LoginPage lp = new LoginPage(driver);
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-		wait.until(ExpectedConditions.visibilityOf(lp.getInputTextField()));
-		lp.getInputTextField().sendKeys(futil.getDataFromPropertyFile("username"));
-		lp.getPasswordTextField().sendKeys(futil.getDataFromPropertyFile("password"));
-		lp.getButtonLogin().click();
-
+		
+		try {
+			// Wait for element to be clickable (not just visible)
+			wait.until(ExpectedConditions.elementToBeClickable(lp.getInputTextField()));
+			Thread.sleep(500); // Small delay for page stability
+			lp.getInputTextField().sendKeys(futil.getDataFromPropertyFile("username"));
+			wait.until(ExpectedConditions.elementToBeClickable(lp.getPasswordTextField()));
+			lp.getPasswordTextField().sendKeys(futil.getDataFromPropertyFile("password"));
+			wait.until(ExpectedConditions.elementToBeClickable(lp.getButtonLogin()));
+			lp.getButtonLogin().click();
+			Thread.sleep(1000); // Wait for login to complete
+		} catch (Exception e) {
+			System.out.println("Login failed: " + e.getMessage());
+			System.out.println("Current URL: " + driver.getCurrentUrl());
+			System.out.println("Page Title: " + driver.getTitle());
+			throw e;
+		}
 	}
 
 	@AfterMethod

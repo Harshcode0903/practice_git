@@ -6,7 +6,7 @@
       <class name="Login.form_passTest">
         <methods>
           <include name="reportBackup"/>
-          <include name="form_page"/>
+          <include name="form_page" invocation-numbers="0"/>
           <include name="login"/>
           <include name="openBrowser"/>
           <include name="reportConfiguration"/>
