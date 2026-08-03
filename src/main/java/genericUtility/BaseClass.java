@@ -52,9 +52,7 @@ public class BaseClass {
 		wutil.implicitlyWait(driver);
 		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
 		driver.get(futil.getDataFromPropertyFile("url"));
-		
-		// Wait for page to be ready before proceeding to login
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 		try {
 			wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//input[@id='username']")));
 		} catch (Exception e) {
@@ -68,9 +66,9 @@ public class BaseClass {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 		
 		try {
-			// Wait for element to be clickable (not just visible)
+		
 			wait.until(ExpectedConditions.elementToBeClickable(lp.getInputTextField()));
-			Thread.sleep(500); // Small delay for page stability
+			Thread.sleep(500);
 			lp.getInputTextField().sendKeys(futil.getDataFromPropertyFile("username"));
 			wait.until(ExpectedConditions.elementToBeClickable(lp.getPasswordTextField()));
 			lp.getPasswordTextField().sendKeys(futil.getDataFromPropertyFile("password"));

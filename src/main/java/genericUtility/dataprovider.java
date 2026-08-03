@@ -5,7 +5,7 @@ import org.testng.annotations.DataProvider;
 public class dataprovider {
 	@DataProvider
 	public Object [][] dataSender(){
-		return new Object[][] {{"Salmaan khan","Salmaankhan11@gmail.com","9876345673","Bodyguard123","Actor","15"},{"Aamir khan","Aamirkhan21@gmail.com","9876353573","3idoits123","Actor123","33"},{"shahrukh khan","sahrukhkhan34@gmail.com","9821345673","Fan123","Actor43","43"}};
+		return new Object[][] {{"lmaan khan","lmaankhan11@gmail.com","8976345673","guard123","dayActor","12315"},{"amir khan","Aamirkhan21@gmail.com","9976353573","icdoits123","ctor123","9933"},{"rshahrukh khan","sahrukhkhan34@gmail.com","9821345673","Fan123","Actor43","43"}};
 		
 		
 	}
