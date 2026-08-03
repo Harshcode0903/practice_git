@@ -1,7 +1,6 @@
 package genericUtility;
 
 import java.io.IOException;
-import java.lang.String;
 import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
@@ -9,17 +8,16 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 
 import objectRepository.LoginPage;
-import objectRepository.formPage;
 
 
 public class BaseClass {
@@ -36,9 +34,8 @@ public class BaseClass {
 	}
 
 	@BeforeClass
-	public void openBrowser() throws IOException  {
-		String browser = futil.getDataFromPropertyFile("browser");
-		
+	@Parameters("browser")
+	public void openBrowser(String browser) throws IOException  {
 		if (browser.equals("chrome")) {
 			driver = new ChromeDriver();
 		} else if (browser.equals("firefox")) {
@@ -48,7 +45,7 @@ public class BaseClass {
 		} else {
 			driver = new ChromeDriver();
 		}
-		wutil.fullscreen(driver);
+		wutil.maximize(driver);
 		wutil.implicitlyWait(driver);
 		driver.get(futil.getDataFromPropertyFile("url"));
 	}
@@ -67,7 +64,7 @@ public class BaseClass {
 		LoginPage lp = new LoginPage(driver);
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 		wait.until(ExpectedConditions.elementToBeClickable(lp.getLogoutButton()));
-		
+		lp.getLogoutButton().click();  
 	}
 
 	@AfterClass

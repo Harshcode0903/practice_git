@@ -11,14 +11,16 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 import genericUtility.BaseClass;
+import genericUtility.dataprovider;
 import genericUtility.excelUtility;
 import genericUtility.webdriverUtility;
 import objectRepository.formPage;
 import objectRepository.homePage;
 
 public class form_passTest extends BaseClass {
-	@Test
-	public void form_page() throws EncryptedDocumentException, IOException, InterruptedException {
+	@Test(dataProvider = "dataSender", dataProviderClass = dataprovider.class)
+	public void form_page(String name, String email, String phone, String username, String designation, String experience) 
+			throws EncryptedDocumentException, IOException, InterruptedException {
 		homePage hp = new homePage(driver);
 		hp.getEmployeeButton().click();
 		hp.getAddEmloyeeButton().click();
@@ -29,15 +31,14 @@ public class form_passTest extends BaseClass {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		
-		String number = eu.getlongCellValueExcelFile("Sheet1", 0, 3);
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//h4[text()='Add Employee']")));
 
-		fp.getNameTextField().sendKeys("Harsh");
-		fp.getEmailTextField().sendKeys("Harshjhala09@gmail.com");
-		fp.getPhoneTextField().sendKeys(number);
-		fp.getUsernameTextField().sendKeys("harsh1234");
-		fp.getDesignationTextField().sendKeys("QA Engineer");
-		fp.getExperienceTextField().sendKeys("3");
+		fp.getNameTextField().sendKeys(name);
+		fp.getEmailTextField().sendKeys(email);
+		fp.getPhoneTextField().sendKeys(phone);
+		fp.getUsernameTextField().sendKeys(username);
+		fp.getDesignationTextField().sendKeys(designation);
+		fp.getExperienceTextField().sendKeys(experience);
 
 		WebElement dropdown = fp.getSelectDropdownField();
 		wb.selectDropdown("Project1", dropdown);

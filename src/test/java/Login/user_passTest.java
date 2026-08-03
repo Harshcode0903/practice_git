@@ -28,8 +28,6 @@ public class user_passTest extends BaseClass {
 	@Parameters("browser1")
 	@Test
 	public void loginNinza(@Optional("chrome") String browser1) throws EncryptedDocumentException, IOException {
-		fileUtility futil=new fileUtility();
-	    String browser11=browser1;
 	  
 		homePage hp = new homePage(driver);
 		hp.getEmployeeButton().click();
