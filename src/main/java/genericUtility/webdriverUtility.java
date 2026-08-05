@@ -19,7 +19,11 @@ public class webdriverUtility {
 	
 	
 	public void implicitlyWait(WebDriver driver) {
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+	}
+	
+	public void implicitlyWait(WebDriver driver, long seconds) {
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(seconds));
 	}
 
 	public void maximize(WebDriver driver) {

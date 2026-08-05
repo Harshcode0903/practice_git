@@ -7,27 +7,43 @@
       <class name="Login.form_passTest">
         <methods>
           <include name="reportBackup"/>
-          <include name="form_page" invocation-numbers="0"/>
+          <include name="form_page" invocation-numbers="0 1"/>
           <include name="login"/>
           <include name="openBrowser"/>
-          <include name="reportConfiguration"/>
           <include name="closeBrowser"/>
+          <include name="reportCnfig"/>
           <include name="logout"/>
         </methods>
       </class> <!-- Login.form_passTest -->
     </classes>
   </test> <!-- Test1(failed) -->
+  <test thread-count="5" name="Test2(failed)">
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="Login.form_passTest">
+        <methods>
+          <include name="reportBackup"/>
+          <include name="form_page" invocation-numbers="1 2"/>
+          <include name="login"/>
+          <include name="openBrowser"/>
+          <include name="closeBrowser"/>
+          <include name="reportCnfig"/>
+          <include name="logout"/>
+        </methods>
+      </class> <!-- Login.form_passTest -->
+    </classes>
+  </test> <!-- Test2(failed) -->
   <test thread-count="5" name="Test3(failed)">
     <parameter name="browser" value="edge"/>
     <classes>
       <class name="Login.form_passTest">
         <methods>
           <include name="reportBackup"/>
-          <include name="form_page" invocation-numbers="0"/>
+          <include name="form_page" invocation-numbers="1"/>
           <include name="login"/>
           <include name="openBrowser"/>
-          <include name="reportConfiguration"/>
           <include name="closeBrowser"/>
+          <include name="reportCnfig"/>
           <include name="logout"/>
         </methods>
       </class> <!-- Login.form_passTest -->

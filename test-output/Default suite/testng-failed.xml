@@ -9,8 +9,8 @@
           <include name="form_page" invocation-numbers="0"/>
           <include name="login"/>
           <include name="openBrowser"/>
-          <include name="reportConfiguration"/>
           <include name="closeBrowser"/>
+          <include name="reportCnfig"/>
           <include name="logout"/>
         </methods>
       </class> <!-- Login.form_passTest -->
